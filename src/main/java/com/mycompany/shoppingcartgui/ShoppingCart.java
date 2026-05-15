@@ -10,11 +10,12 @@ public class ShoppingCart {
     }
     
     public void removeProduct(Product p){
-        Cart.remove(p);
+        //Remove by name match
+        Cart.removeIf(item -> item.getName().equals(p.getName()));
     }
     
-    public ArrayList<Product> getCart(){
-        return Cart;
+    public void clearCart(){
+        Cart.clear();
     }
     
     public double getTotal(){
@@ -25,4 +26,6 @@ public class ShoppingCart {
         }
         return total;
     }
+    
+    
 }
